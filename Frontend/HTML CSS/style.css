@@ -1,0 +1,110 @@
+
+
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background-color: rgb(219, 182, 204);
+}
+
+/* Navbar */
+nav{
+    background-color: black;
+    padding: 20px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+nav a{
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 18px;
+}
+
+nav a:hover{
+    color: pink;
+}
+
+/* Home */
+.home{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 70px;
+    min-height: 100vh;
+}
+
+.home-content{
+    width: 55%;
+}
+
+.home-content h1{
+    font-size: 45px;
+}
+
+.home-content p{
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.home-image img{
+    width: 280px;
+    border-radius: 10px;
+}
+
+/* About */
+.about{
+    padding: 70px;
+    min-height: 100vh;
+}
+
+.about h1{
+    font-size: 40px;
+}
+
+.about p{
+    font-size: 18px;
+    line-height: 1.6;
+}
+.project-container{
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.project-box{
+    width: 300px;
+    height: 220px;
+    border: 2px solid black;
+    background-color: white;
+    border-radius: 10px;
+}
+
+/* Services */
+.services{
+    padding: 70px;
+    min-height: 100vh;
+}
+
+.services h1{
+    font-size: 40px;
+}
+
+.services p{
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* Contact */
+.contact{
+    padding: 70px;
+    min-height: 100vh;
+}
+
+.contact h1{
+    font-size: 40px;
+}
+
+.contact p{
+    font-size: 18px;
+    line-height: 1.8;
+}
