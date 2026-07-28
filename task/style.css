@@ -1,0 +1,48 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    background-color: #b8b8ad;
+    padding: 40px;
+}
+
+.container{
+    max-width:700px;
+    margin:auto;
+}
+
+label{
+    font-size: 18px;
+}
+
+input{
+    width: 200px;
+    padding: 8px;
+    font-size: 18px;
+}
+
+button{
+    padding: 10px 10px;
+    font-size: 12px;
+    background-color: rgb(242, 243, 227);
+}
+h1{
+    text-align:center;
+}
+
+#result{
+    background:white;
+    padding:20px;
+    margin-top:20px;
+    border-radius:8px;
+    white-space:pre-line;
+}
+
+#summary{
+    margin-top:20px;
+    font-weight:bold;
+}

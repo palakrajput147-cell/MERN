@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        #search {
+            display: block;
+            width: 300px;
+            margin: 0 auto 30px;
+            padding: 10px;
+            border: 1px solid rgb(147, 144, 144);
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+        }
+
+        .products,
+        .cart {
+            width: 50%;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+        }
+
+        #productList {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .card {
+            width: 200px;
+            padding: 15px;
+            background-color: #eeeeee;
+            border-radius: 8px;
+        }
+
+        .expensive {
+            background-color: #e2e0e0;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin-top: 10px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .cart-item {
+            padding: 10px 0;
+            border-bottom: 1px solid gray;
+        }
+
+        .cart h3 {
+            margin-top: 15px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>Shopping Cart</h1>
+
+    <input type="text" id="search" placeholder="Search Product..." oninput="searchProducts()">
+
+    <div class="container">
+
+        <div class="products">
+            <h2>Products</h2>
+            <div id="productList"></div>
+        </div>
+
+        <div class="cart">
+            <h2>Cart</h2>
+            <div id="cartItems"></div>
+
+            <h3>Total Items: <span id="totalItems">0</span></h3>
+            <h3>Total Price: ₹<span id="totalPrice">0</span></h3>
+        </div>
+
+    </div>
+
+    <script>
+    let products = [
+        { id: 1, name: "Mobile", price: 15000 },
+        { id: 2, name: "Laptop", price: 50000 },
+        { id: 3, name: "Headphones", price: 2000 },
+        { id: 4, name: "Charger", price: 1000 },
+        { id: 5, name: "TV", price: 30000 },
+        { id: 6, name: "Keyboard", price: 1500 }
+    ];
+
+    let cart = [];
+
+    function displayProducts(productArray) {
+        let productList = document.getElementById("productList");
+
+        productList.innerHTML = "";
+
+        productArray.forEach(function(product) {
+            let expensiveClass = "";
+
+            if (product.price > 1000) {
+                expensiveClass = "expensive";
+            }
+
+            productList.innerHTML += `
+                <div class="card ${expensiveClass}">
+                    <h3>${product.name}</h3>
+                    <p>Price: ₹${product.price}</p>
+                    <button onclick="addToCart(${product.id})">
+                        Add To Cart
+                    </button>
+                </div>
+            `;
+        });
+    }
+
+    displayProducts(products);
+
+    function addToCart(id) {
+        let product = products.find(function(item) {
+            return item.id === id;
+        });
+
+        let existing = cart.find(function(item) {
+            return item.id === id;
+        });
+
+        if (existing) {
+            existing.quantity++;
+        } else {
+            cart.push({
+                id: product.id,
+                name: product.name,
+                price: product.price,
+                quantity: 1
+            });
+        }
+
+        renderCart();
+    }
+
+    function removeFromCart(id) {
+        cart = cart.filter(function(item) {
+            return item.id !== id;
+        });
+
+        renderCart();
+    }
+
+    function updateQuantity(id, action) {
+        let product = cart.find(function(item) {
+            return item.id === id;
+        });
+
+        if (action === "plus") {
+            product.quantity++;
+        }
+
+        if (action === "minus") {
+            product.quantity--;
+
+            if (product.quantity === 0) {
+                removeFromCart(id);
+                return;
+            }
+        }
+
+        renderCart();
+    }
+    function renderCart(){
+    let cartItems = document.getElementById("cartItems");
+    cartItems.innerHTML = "";
+    let totalItems = 0;
+    let totalPrice = 0;
+    cart.forEach(function(item){
+        cartItems.innerHTML += `
+        <div class="cart-item">
+            <h3>${item.name}</h3>
+            <p>
+            Price: ₹${item.price}
+            </p>
+            <p>
+            Quantity: ${item.quantity}
+            </p>
+            <button onclick="updateQuantity(${item.id}, 'plus')"> + </button>
+
+
+             <button onclick="updateQuantity(${item.id}, 'minus')"> - </button>
+            <button onclick="removeFromCart(${item.id})">
+                Remove
+            </button>
+        </div>`;
+        totalItems += item.quantity;
+        totalPrice += item.price * item.quantity;
+    });
+    document.getElementById("totalItems").innerHTML = totalItems;
+    document.getElementById("totalPrice").innerHTML = totalPrice;
+}
+</script>
+
+</body>
+</html>

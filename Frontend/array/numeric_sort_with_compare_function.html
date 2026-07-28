@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id ="demo"></p>
+    <script>
+        const marks = [40,30,10,5,100,55,99,71,0]
+
+        //accesding order
+
+        marks.sort(function (a,b){return a-b})
+        document.getElementById(demo).innerHTML = "accesding :" + marks;
+
+        //desending order
+        marks.sort(function (a,b){return b-a})
+        document.getElementById(demo).innerHTML = "desending:" + marks;
+    </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>some Example</h2>
+<p id="demo"></p>
+
+<script>
+const ages = [19, 18, 22];
+let hasMinor = ages.some(a => a <= 18);
+
+document.getElementById("demo").innerHTML = "Any minor? " + hasMinor;
+</script>
+</body>
+</html>

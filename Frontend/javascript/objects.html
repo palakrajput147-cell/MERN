@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const car ={
+             name: "BMW",
+             model: "500",
+             color: "white",
+             start : function() {console.log("car started");},
+             drive: function() {console.log("car is driving");},
+        };
+        console.log(car.name);
+        // car.start();
+        // car.drive();
+        // car ["drive"]();
+        // console.log(car.color)
+
+        const person_1 = { firstName:"john", lastName:"doe", age: 20};
+        const person_2 ={};
+        person_2.firstName = "john";
+        person_2.lastName = "doe";
+        //two ways
+        person_1.firstName;         //dot notation
+        person_2["lastName"];       //bracket notation
+
+        //object methods
+        const person ={
+            firstName: "john",
+            lastName: "doe",
+            fullName: function() {
+                return this.firstName + "" + this.lastName;
+            }
+        };
+        console.log(person.fullName ());
+
+        
+    </script>
+</body>
+</html>

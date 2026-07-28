@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>reduce Example</h2>
+<p id="demo"></p>
+
+<script>
+const prices = [100, 200, 50];
+let total = prices.reduce((sum, price) => sum + price, 0);
+
+
+document.getElementById("demo").innerHTML = "Total Bill: ₹" + total;
+</script>
+</body>
+</html>

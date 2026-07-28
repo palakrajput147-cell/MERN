@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>javascript variable</h1>
+    <p>hello world</p>
+    <p id="demo"></p>
+    <script>
+        // variables in js
+        let sugar = "SWeet Sugar";
+        console.log(sugar);  //output:sweet sugar
+
+        // How to declare variables in javascript :-there are 4 ways
+        // (a) Automatic Declaration
+        // Javascript automatically creates a variable if you don't declare it.
+        // but this is not good partice
+        // x = 5;
+        // y =6;
+        // z = x+y;
+        // console.log(z);
+        // real life analogy:writing notes without labeling them - later,youmight forget what they mean. that's why always declare properly.
+
+
+        // (b) using var (old way) (global scope and mutable value)
+        // var x = 5;
+        // var y = 6;
+        // var x = 10;
+        // var z= x+y;
+        // console.log(z);  //18
+
+        // var was used in old javascript (before 2015).
+        // it works but has some issue,so we  mostly use let and const.
+
+        // (C)using let (modern way) (block scope nad mutable value)
+        let x = 5;
+        let y = 6;
+        let z = x+y;
+        console.log(z); //11
+        
+        // use let when the value can change later.
+
+        // example:
+        // let age = 20;
+        //  age = 21;   //now the value is updated
+
+        // (d) Using const (constant value ) (block scope and immutable value)
+        //  const pi = 3.14;
+        //  use const when the value should not change.
+        
+        //  const myName = "palak"
+        //  myName = "ravi";  //error (cannot change)
+        //  console.log(myName);
+        //  rule:always use const first, use let only if the value neeeds to be change.use var only for the old browser.
+
+        //  3.variables in algerbra vs javascript
+        //  just like in Math
+        //   let x = 5;
+        //    let y = 6;
+        //    let z = x+y;  //z=11
+
+        //    4. Identifiers (variables name)
+        //    rules for naming:change
+        //    1. can contain letters, doigits, _, and $
+        //    2. must begin with a letter, _ or $ (not a number)
+        //    3. case - sensitive (carName not equal to CarName)
+        //     let carName = "mustang";
+        //     Carname = "mustang shelby";
+        //     console.log(carName)  //mustang
+        //     console.log(Carname)  //mustang shelby
+
+        // 5. canoot used reserved keywords (like let, class, return)
+        // let age = 20 ;
+        // let _price = 100;
+        // let $money = 500;
+
+        // invalid examples :
+        // let 1car = "volvo";  //error (cannot start with number)
+
+        // 5. Assignment operator (=)
+        // in javascript, = means aasign valus(not equal to like in math ).
+
+
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Algo Trading Bot</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f2f2f2;
+        }
+        .container {
+            margin: 30px auto;
+            width: 500px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            background: black;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        #summary {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        #result {
+            margin-top: 20px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <h1>
+        Algo Trading Bot
+    </h1>
+    <div class="container">
+        <label>
+            Rounds:
+        </label>
+        <input type="number" id="rounds" value="5">
+        <button onclick="run()">
+            Run
+        </button>
+        <div id="summary"></div>
+        <div id="result"></div>
+
+    </div>
+
+<script>
+let balance = 1000;
+let stockPrice = 100;
+let holdings = 0;
+// Generate random stock price between 80 and 120
+function updatePrice(){
+    stockPrice = Math.floor(Math.random() * 41) + 80;
+    return stockPrice;
+}
+// Display output
+function print(text){
+    document.getElementById("result").innerHTML += text + "<br>";
+}
+// Decide Buy Sell Hold
+   function decideAction(price){
+    if(price < 90){
+        return "BUY";
+    }
+    else if(price > 110){
+        return "SELL";
+    }
+    else{
+        return "HOLD";
+    }
+  }
+// Trading logic
+    function trade(action){
+    if(action == "BUY"){
+        if(balance >= stockPrice){
+            balance -= stockPrice;
+            holdings++;
+        }
+    }
+    else if(action == "SELL"){
+        if(holdings > 0){
+            balance += stockPrice;
+            holdings--;
+        }
+    }
+ }
+// Update top summary
+    function updateSummary(){
+    let totalValue = balance + (holdings * stockPrice);
+    document.getElementById("summary").innerHTML = "Balance : $" + balance.toFixed(2) + " | Holdings : " + holdings + " | Stock Price : $" + stockPrice + " | Portfolio : $" + totalValue.toFixed(2);
+ }
+// Main function
+    function run(){
+    // reset values
+    balance = 1000;
+    stockPrice = 100;
+    holdings = 0;
+    document.getElementById("result").innerHTML="";
+    let totalRounds = parseInt(
+        document.getElementById("rounds").value
+    );
+    for(let i = 1; i <= totalRounds; i++){
+        let currentPrice = updatePrice();
+        let action = decideAction(currentPrice);
+        trade(action);
+        print(
+            "Round " + i +
+            " | Price : $" + currentPrice +
+            " | Action : " + action +
+            " | Balance : $" + balance +
+            " | Holdings : " + holdings
+        );
+    }
+    updateSummary();
+    print("<hr>");
+    print(
+        "Final Balance : $" + balance.toFixed(2)
+    );
+    print(
+        "Final Holdings : " + holdings
+    );
+    print(
+        "Last Stock Price : $" + stockPrice
+    );
+    print(
+        "Portfolio Value : $" +
+        (balance + holdings * stockPrice).toFixed(2)
+    );
+}
+updateSummary();
+</script>
+</body>
+</html>

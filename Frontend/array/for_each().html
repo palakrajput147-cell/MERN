@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>forEach Example</h2>
+<p id="demo"></p>
+
+<script>
+const students = ["Aman", "Riya", "Karan"];
+let msg = "";
+
+students.forEach(function(name, index) {
+  msg += "Hello " + name + " (Roll No: " + (index+1) + ")<br>";
+});
+
+document.getElementById("demo").innerHTML = msg;
+</script>
+</body>
+</html>

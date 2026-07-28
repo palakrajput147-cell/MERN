@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial;
+        }
+        nav {
+            background: black;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            color: white;
+            font-size: 25px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            cursor: pointer;
+        }
+        .home {
+            height: 90vh;
+            background-image: url("https://images.unsplash.com/photo-1507842217343-583bb7270b66");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .home-content {
+            background: rgb(78,153,162);
+            width: 630px;
+            height: 180px;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+        }
+        button {
+            margin: 10px;
+            padding: 10px 20px;
+            background: black;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .books-section {
+            display: none;
+            padding: 30px;
+            text-align: center;
+        }
+        .book-card {
+            display: inline-block;
+            background: black;
+            color: white;
+            padding: 20px;
+            margin: 10px;
+            border-radius: 10px;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+        .cart-section,
+        .contact-section {
+            display: none;
+            padding: 50px;
+            text-align: center;
+        }
+        .books-section{
+
+    min-height:90vh;
+    padding:30px;
+    background-image:url("https://images.unsplash.com/photo-1507842217343-583bb7270b66");
+    background-size:cover;
+    background-position:center;
+}
+
+
+.book-container{
+
+    display:flex;
+    gap:40px;
+}
+
+
+.buttons{
+
+    width:250px;
+    background:rgb(164, 169, 174);
+    padding:20px;
+    border-radius:10px;
+}
+
+
+.buttons button{
+
+    width:100%;
+    display:block;
+    margin-bottom:10px;
+
+}
+
+
+.books-display{
+
+    flex:1;
+    background:rgba(193, 193, 204, 0.8);
+    padding:20px;
+    border-radius:10px;
+
+}
+
+
+.book-card{
+
+    display:inline-block;
+    width:200px;
+    background:black;
+    color:rgb(251, 253, 253);
+    margin:10px;
+    padding:10px;
+    border-radius:10px;
+}
+
+
+.book-card img{
+
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:10px;
+
+}
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            Book Store
+        </div>
+        <div>
+           <a href="#" onclick="showHome()">Home</a>
+            <a href="#" onclick="showBooks()">Books</a>
+            <a onclick="cart()">Cart</a>
+            <a onclick="contact()">Contact</a>
+        </div>
+    </nav>
+    <section class="home" id="home">
+        <div class="home-content">
+            <h1>
+                Welcome To Book Store
+            </h1>
+            <p>
+                Find your favorite books here
+            </p>
+            <button onclick="showBooks()">
+                Explore Books
+            </button>
+        </div>
+    </section>
+    <section class="books-section" id="books">
+
+<div class="book-container">
+
+<div class="buttons">
+<button onclick="addBook()">Add Book</button>
+<button onclick="removeBook()">Remove Book</button>
+<button onclick="pushBook()">Push Book</button>
+<button onclick="popBook()">Pop Book</button>
+<button onclick="unshiftBook()">Unshift Book</button>
+<button onclick="shiftBook()">Shift Book</button>
+<button onclick="newArrival()">New Arrivals</button>
+<button onclick="updateBook()">Update Book</button>
+
+<input 
+type="text" 
+id="bookName" 
+placeholder="Enter book name"
+>
+
+
+<input 
+type="number" 
+id="removeIndex"
+placeholder="Enter book position"
+>
+
+</div>
+
+
+<div class="books-display">
+
+<h1>Available Books</h1>
+
+<div id="booklist"></div>
+
+<div id="result"></div>
+
+</div>
+
+</div>
+
+</section>
+<script>
+    let booksArray = [
+    {
+        name:"Math",
+        image:"https://images.unsplash.com/photo-1543002588-bfa74002ed7e"
+    },
+    {
+        name:"Science",
+        image:"https://images.unsplash.com/photo-1532012197267-da84d127e765"
+    },
+    {
+        name:"English",
+        image:"https://images.unsplash.com/photo-1512820790803-83ca734da794"
+    },
+    {
+        name:"physics",
+        image:"https://images.unsplash.com/photo-1512820790803-83ca734da794"
+    },
+    {
+        name:"history",
+        image:"https://images.unsplash.com/photo-1512820790803-83ca734da794"
+    },
+    {
+        name:"computer science",
+        image:"https://images.unsplash.com/photo-1512820790803-83ca734da794"
+    }
+];
+    function showBooks(){
+    document.getElementById("home").style.display="none";
+    document.getElementById("books").style.display="block";
+    displayBooks();
+    }
+   function displayBooks(){
+
+let output="";
+
+
+booksArray.forEach(function(book,index){
+
+output += `
+
+<div class="book-card">
+
+<img src="${book.image}">
+
+<h2>${book.name}</h2>
+
+<p>
+Position : ${index}
+</p>
+
+</div>
+
+`;
+
+});
+
+
+document.getElementById("booklist").innerHTML=output;
+
+
+document.getElementById("result").innerHTML=
+`
+<h3>Total Books : ${booksArray.length}</h3>
+`;
+
+}
+ function addBook(){
+
+
+let name = document.getElementById("bookName").value;
+
+
+booksArray.push({
+
+    name:name,
+
+    image:"https://images.unsplash.com/photo-1543002588-bfa74002ed7e"
+
+});
+
+
+displayBooks();
+
+
+}
+   function removeBook(){
+
+
+let index = document.getElementById("removeIndex").value;
+
+
+booksArray.splice(index,1);
+
+
+displayBooks();
+
+
+}
+     function pushBook(){
+
+let name = document.getElementById("bookName").value;
+
+
+if(name==""){
+    name="New Book";
+}
+
+
+booksArray.push({
+
+    name:name,
+
+    image:"https://images.unsplash.com/photo-1543002588-bfa74002ed7e"
+
+});
+
+
+displayBooks();
+
+
+}
+
+
+
+function popBook(){
+
+    booksArray.pop();
+
+    displayBooks();
+
+}
+function unshiftBook(){
+
+
+let name = document.getElementById("bookName").value;
+
+
+if(name==""){
+    name="New Book";
+}
+
+
+booksArray.unshift({
+
+name:name,
+
+image:"https://images.unsplash.com/photo-1543002588-bfa74002ed7e"
+
+});
+
+
+displayBooks();
+
+}
+
+
+function shiftBook(){
+
+    booksArray.shift();
+
+    displayBooks();
+
+}
+   function sliceBook(){
+    let smallBooks = booksArray.slice(0,3);
+    document.getElementById("result").innerHTML += `
+    <p>
+        Slice Books : ${smallBooks}
+    </p>
+    `;
+     }
+function newArrival(){
+
+
+let name = document.getElementById("bookName").value;
+
+
+if(name==""){
+    name="New Arrival Book";
+}
+
+
+
+booksArray = booksArray.concat([{
+
+name:name,
+
+image:"https://images.unsplash.com/photo-1543002588-bfa74002ed7e"
+
+}]);
+
+
+
+displayBooks();
+
+
+}
+   function updateBook(){
+
+
+let index = document.getElementById("removeIndex").value;
+
+let newName = document.getElementById("bookName").value;
+
+
+
+if(booksArray[index]){
+
+
+booksArray[index].name = newName;
+
+
+}
+
+
+displayBooks();
+
+
+}
+   function copyBook(){
+    booksArray.copyWithin(2,0,2);
+    displayBooks();
+    }
+   function flatCategory(){
+    let category = [
+        ["Programming","Web"],
+        ["Science","Math"]
+    ];
+    let flatArray = category.flat();
+    document.getElementById("result").innerHTML += ` <p> Flat Category : ${flatArray} </p> `; }
+     function showHome(){
+
+    document.getElementById("home").style.display="flex";
+    document.getElementById("books").style.display="none";
+    document.getElementById("cart").style.display="none";
+    document.getElementById("contact").style.display="none";
+
+}
+</script>
+</body>
+</html>

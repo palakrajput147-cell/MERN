@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="demo"></p>
+    <script>
+        // function sayGoodBye(){
+        //     document.getElementById("demo").innerHTML += "Goodbye<br>";
+        //     console.log("goodbye")
+        // }
+        // function sayHello(){
+        //      document.getElementById("demo").innerHTML += "Hello<br>";
+        //     console.log("hello")
+        // }
+        // sayHello();
+        // sayGoodBye();
+
+
+        function sayHello(callback){
+            console.log("hello");
+            callback();
+        }
+        function sayGoodBye(){
+            console.log("Goodbye")
+        }
+        sayHello(sayGoodBye);
+
+
+        // function add (callback){
+        //     let a = 40;
+        //     let b =50;
+        //     let sum =a+b;
+        //     console.log("Sum" ,sum);
+        //     callback()
+        // }
+        // function multiply(){
+        //     let a =50;
+        //     let b =9937;
+        //     let multi =a*b;
+        //     console.log("multi",multi);
+
+        // }
+        //   add(multiply);
+
+        
+
+    </script>
+</body>
+</html>
