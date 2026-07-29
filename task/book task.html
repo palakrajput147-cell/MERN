@@ -1,458 +1,458 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Book Store</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial;
-        }
-        nav {
-            background: black;
-            padding: 15px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .logo {
-            color: white;
-            font-size: 25px;
-        }
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 20px;
-            cursor: pointer;
-        }
-        .home {
-            height: 90vh;
-            background-image: url("https://images.unsplash.com/photo-1507842217343-583bb7270b66");
-            background-size: cover;
-            background-position: center;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        .home-content {
-            background: rgb(78,153,162);
-            width: 630px;
-            height: 180px;
-            padding: 20px;
-            text-align: center;
-            border-radius: 10px;
-        }
-        button {
-            margin: 10px;
-            padding: 10px 20px;
-            background: black;
-            color: white;
-            border: none;
-            cursor: pointer;
-        }
-        .books-section {
-            display: none;
-            padding: 30px;
-            text-align: center;
-        }
-        .book-card {
-            display: inline-block;
-            background: black;
-            color: white;
-            padding: 20px;
-            margin: 10px;
-            border-radius: 10px;
-        }
-        #result {
-            margin-top: 20px;
-            font-size: 18px;
-        }
-        .cart-section,
-        .contact-section {
-            display: none;
-            padding: 50px;
-            text-align: center;
-        }
-        .books-section{
+<title>Book Store</title>
 
-    min-height:90vh;
-    padding:30px;
-    background-image:url("https://images.unsplash.com/photo-1507842217343-583bb7270b66");
-    background-size:cover;
-    background-position:center;
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial;
 }
 
+nav {
+    background: black;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
-.book-container{
+.logo {
+    color: white;
+    font-size: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    cursor: pointer;
+}
+
+.home {
+    height: 90vh;
+    background: url("https://images.unsplash.com/photo-1507842217343-583bb7270b66");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.home-content {
+    background: #4e99a2;
+    padding: 30px;
+    width: 600px;
+    text-align: center;
+    border-radius: 15px;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    background: black;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.books-section {
+
+    display:none;
+    padding:40px;
+    min-height:90vh;
+    gap:40px;
+    align-items:flex-start;
+
+    background:url("https://images.unsplash.com/photo-1521587760476-6c12a4b040da");
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+}
+
+.book-box {
+
+    width:350px;
+    background:#20293b;
+    color:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 0 15px gray;
+    text-align:center;
+
+}
+
+.book-box input,
+.book-box select {
+    width: 90%;
+    padding: 10px;
+    margin: 10px;
+}
+
+#bookList {
 
     display:flex;
-    gap:40px;
-}
-
-
-.buttons{
-
-    width:250px;
-    background:rgb(164, 169, 174);
-    padding:20px;
-    border-radius:10px;
-}
-
-
-.buttons button{
-
-    width:100%;
-    display:block;
-    margin-bottom:10px;
+    flex-wrap:nowrap;
+    gap:20px;
+    justify-content:center;
 
 }
 
+.card {
+    width: 200px;
+    background: black;
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
 
-.books-display{
+.card img {
+    width: 150px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 5px;
+}
 
-    flex:1;
-    background:rgba(193, 193, 204, 0.8);
-    padding:20px;
-    border-radius:10px;
+.cart-section,
+.contact-section {
+    display: none;
+    padding: 50px;
+    text-align: center;
+}
+.available-books {
+
+    width:900px;
+    background:rgb(29, 37, 55);
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 0 15px gray;
 
 }
 
 
-.book-card{
+.available-books h2 {
 
-    display:inline-block;
-    width:200px;
-    background:black;
-    color:rgb(251, 253, 253);
-    margin:10px;
-    padding:10px;
-    border-radius:10px;
-}
-
-
-.book-card img{
-
-    width:100%;
-    height:200px;
-    object-fit:cover;
-    border-radius:10px;
+    text-align:center;
+    margin-bottom:20px;
 
 }
-    </style>
+
+</style>
+
 </head>
+
 <body>
-    <nav>
-        <div class="logo">
-            Book Store
-        </div>
-        <div>
-           <a href="#" onclick="showHome()">Home</a>
-            <a href="#" onclick="showBooks()">Books</a>
-            <a onclick="cart()">Cart</a>
-            <a onclick="contact()">Contact</a>
-        </div>
-    </nav>
-    <section class="home" id="home">
-        <div class="home-content">
-            <h1>
-                Welcome To Book Store
-            </h1>
-            <p>
-                Find your favorite books here
-            </p>
-            <button onclick="showBooks()">
-                Explore Books
-            </button>
-        </div>
-    </section>
-    <section class="books-section" id="books">
 
-<div class="book-container">
+<nav>
 
-<div class="buttons">
-<button onclick="addBook()">Add Book</button>
-<button onclick="removeBook()">Remove Book</button>
-<button onclick="pushBook()">Push Book</button>
-<button onclick="popBook()">Pop Book</button>
-<button onclick="unshiftBook()">Unshift Book</button>
-<button onclick="shiftBook()">Shift Book</button>
-<button onclick="newArrival()">New Arrivals</button>
-<button onclick="updateBook()">Update Book</button>
+<div class="logo">
+    Book Store
+</div>
 
-<input 
-type="text" 
-id="bookName" 
-placeholder="Enter book name"
->
+<div>
 
-
-<input 
-type="number" 
-id="removeIndex"
-placeholder="Enter book position"
->
+<a onclick="home()">Home</a>
+<a onclick="showBooks()">Books</a>
+<a onclick="cart()">Cart</a>
+<a onclick="contact()">Contact</a>
 
 </div>
 
+</nav>
 
-<div class="books-display">
 
-<h1>Available Books</h1>
+<section class="home" id="home">
 
-<div id="booklist"></div>
+<div class="home-content">
 
-<div id="result"></div>
+<h1>
+    Welcome To Online Book Store
+</h1>
 
-</div>
+<p>
+    Find your favourite books here
+</p>
+
+<button onclick="showBooks()">
+    Explore Books
+</button>
 
 </div>
 
 </section>
-<script>
-    let booksArray = [
-    {
-        name:"Math",
-        image:"https://images.unsplash.com/photo-1543002588-bfa74002ed7e"
-    },
-    {
-        name:"Science",
-        image:"https://images.unsplash.com/photo-1532012197267-da84d127e765"
-    },
-    {
-        name:"English",
-        image:"https://images.unsplash.com/photo-1512820790803-83ca734da794"
-    },
-    {
-        name:"physics",
-        image:"https://images.unsplash.com/photo-1512820790803-83ca734da794"
-    },
-    {
-        name:"history",
-        image:"https://images.unsplash.com/photo-1512820790803-83ca734da794"
-    },
-    {
-        name:"computer science",
-        image:"https://images.unsplash.com/photo-1512820790803-83ca734da794"
-    }
-];
-    function showBooks(){
-    document.getElementById("home").style.display="none";
-    document.getElementById("books").style.display="block";
-    displayBooks();
-    }
-   function displayBooks(){
-
-let output="";
 
 
-booksArray.forEach(function(book,index){
+<section class="books-section" id="books">
 
-output += `
+<div class="book-box">
 
-<div class="book-card">
+<h2>
+    Add Book
+</h2>
 
-<img src="${book.image}">
+<label>
+    Book Name
+</label>
 
-<h2>${book.name}</h2>
+<input type="text" id="bookName">
 
-<p>
-Position : ${index}
-</p>
+
+<label>
+    Book Image
+</label>
+
+<input type="file" id="bookImage" accept="image/*">
+
+
+<label>
+    Operation
+</label>
+
+<select id="operation">
+
+<option value="add">
+    Add
+</option>
+
+<option value="remove">
+    Remove
+</option>
+
+<option value="copy">
+    Copy
+</option>
+
+<option value="slice">
+    Slice
+</option>
+
+<option value="concat">
+    New Arrival
+</option>
+
+<option value="flat">
+    Flat
+</option>
+
+<option value="update">
+    Update
+</option>
+
+</select>
+
+
+<button onclick="submitBook()">
+    Submit
+</button>
 
 </div>
 
-`;
 
-});
+<div class="available-books">
 
+<h2>
+    Available Books
+</h2>
 
-document.getElementById("booklist").innerHTML=output;
+<div id="bookList"></div>
 
+</div>
+</section>
 
-document.getElementById("result").innerHTML=
-`
-<h3>Total Books : ${booksArray.length}</h3>
-`;
 
-}
- function addBook(){
+<section class="cart-section" id="cart">
 
+<h1>
+    Cart Empty
+</h1>
 
-let name = document.getElementById("bookName").value;
+</section>
 
 
-booksArray.push({
+<section class="contact-section" id="contact">
 
-    name:name,
+<h1>
+    Contact Us
+</h1>
 
-    image:"https://images.unsplash.com/photo-1543002588-bfa74002ed7e"
+<p>
+    Email : bookstore@gmail.com
+</p>
 
-});
+</section>
+<script>
 
+let books = JSON.parse(localStorage.getItem("books")) || [
 
-displayBooks();
+    {
+        name:"Math",
+        image:"https://images.unsplash.com/photo-1509228468518-180dd4864904"
+    },
 
+    {
+        name:"Science",
+        image:"https://images.unsplash.com/photo-1532094349884-543bc11b234d"
+    },
 
-}
-   function removeBook(){
-
-
-let index = document.getElementById("removeIndex").value;
-
-
-booksArray.splice(index,1);
-
-
-displayBooks();
-
-
-}
-     function pushBook(){
-
-let name = document.getElementById("bookName").value;
-
-
-if(name==""){
-    name="New Book";
-}
-
-
-booksArray.push({
-
-    name:name,
-
-    image:"https://images.unsplash.com/photo-1543002588-bfa74002ed7e"
-
-});
-
-
-displayBooks();
-
-
-}
-
-
-
-function popBook(){
-
-    booksArray.pop();
-
-    displayBooks();
-
-}
-function unshiftBook(){
-
-
-let name = document.getElementById("bookName").value;
-
-
-if(name==""){
-    name="New Book";
-}
-
-
-booksArray.unshift({
-
-name:name,
-
-image:"https://images.unsplash.com/photo-1543002588-bfa74002ed7e"
-
-});
-
-
-displayBooks();
-
-}
-
-
-function shiftBook(){
-
-    booksArray.shift();
-
-    displayBooks();
-
-}
-   function sliceBook(){
-    let smallBooks = booksArray.slice(0,3);
-    document.getElementById("result").innerHTML += `
-    <p>
-        Slice Books : ${smallBooks}
-    </p>
-    `;
-     }
-function newArrival(){
-
-
-let name = document.getElementById("bookName").value;
-
-
-if(name==""){
-    name="New Arrival Book";
-}
-
-
-
-booksArray = booksArray.concat([{
-
-name:name,
-
-image:"https://images.unsplash.com/photo-1543002588-bfa74002ed7e"
-
-}]);
-
-
-
-displayBooks();
-
-
-}
-   function updateBook(){
-
-
-let index = document.getElementById("removeIndex").value;
-
-let newName = document.getElementById("bookName").value;
-
-
-
-if(booksArray[index]){
-
-
-booksArray[index].name = newName;
-
-
-}
-
-
-displayBooks();
-
-
-}
-   function copyBook(){
-    booksArray.copyWithin(2,0,2);
-    displayBooks();
+    {
+        name:"English",
+        image:"https://images.unsplash.com/photo-1512820790803-83ca734da794"
     }
-   function flatCategory(){
-    let category = [
-        ["Programming","Web"],
-        ["Science","Math"]
-    ];
-    let flatArray = category.flat();
-    document.getElementById("result").innerHTML += ` <p> Flat Category : ${flatArray} </p> `; }
-     function showHome(){
 
-    document.getElementById("home").style.display="flex";
-    document.getElementById("books").style.display="none";
-    document.getElementById("cart").style.display="none";
-    document.getElementById("contact").style.display="none";
+];
+function showBooks() {
+    document.getElementById("home").style.display = "none";
+
+    document.getElementById("books").style.display = "flex";
+
+    document.getElementById("cart").style.display = "none";
+
+    document.getElementById("contact").style.display = "none";
+
+    displayBooks();
 
 }
+function displayBooks() {
+
+    let list = document.getElementById("bookList");
+
+    let html = "";
+    books.forEach((book, index) => {
+
+        html += `
+
+        <div class="card">
+
+            <img src="${book.image}">
+
+            <h3>${book.name}</h3>
+
+            <p>
+                Book No : ${index + 1}
+            </p>
+
+        </div>
+
+        `;
+
+    });
+    list.innerHTML = html;
+}
+function submitBook() {
+
+
+    let op = document.getElementById("operation").value;
+    let name = document.getElementById("bookName").value;            //it checks what user select
+    let image = document.getElementById("bookImage").files[0];
+
+
+
+    if(op == "add" || op == "concat") {
+        if(name == "" || !image) {
+            alert("Enter book name and image");
+            return;
+        }
+        let reader = new FileReader();
+        reader.onload = function() {          //to read the image in browser
+            books.push({
+                name:name,
+                image:reader.result
+
+            });
+            save();
+            displayBooks();
+        };
+        reader.readAsDataURL(image);
+    }
+    else if(op == "remove") {
+        books = books.filter(book => book.name != name);
+        save();
+        displayBooks();
+    }
+    else if(op == "copy") {
+        let book = books.find(b => b.name == name);
+        if(book) {
+            books.push(book);
+            save();
+            displayBooks();
+        }
+    }
+    else if(op == "slice") {
+        books = books.slice(0,3);
+        save();
+        displayBooks();
+    }
+    else if(op == "flat") {
+        books = books.flat();
+        save();
+        displayBooks();
+    }
+    else if(op == "update") {
+        let index = books.findIndex(b => b.name == name);
+        if(index != -1 && image) {
+            let reader = new FileReader();
+            reader.onload = function() {
+                books[index].image = reader.result;
+                save();
+                displayBooks();
+            };
+            reader.readAsDataURL(image);
+        }
+
+    }
+
+}
+
+function save(){
+    localStorage.setItem("books",JSON.stringify(books));
+}
+function home() {
+    document.getElementById("home").style.display = "flex";
+
+    document.getElementById("books").style.display = "none";
+
+    document.getElementById("cart").style.display = "none";
+
+    document.getElementById("contact").style.display = "none";
+
+
+}
+
+function cart() {
+    document.getElementById("home").style.display = "none";
+
+    document.getElementById("books").style.display = "none";
+
+    document.getElementById("cart").style.display = "block";
+
+    document.getElementById("contact").style.display = "none";
+
+
+}
+function contact() {
+    document.getElementById("home").style.display = "none";
+
+    document.getElementById("books").style.display = "none";
+
+    document.getElementById("cart").style.display = "none";
+
+    document.getElementById("contact").style.display = "block";
+
+
+}
+displayBooks();
+
+
 </script>
-</body>
-</html>
