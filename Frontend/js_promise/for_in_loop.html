@@ -1,0 +1,27 @@
+for_in_loop.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="demo"></p>
+    <script>
+        const info={
+            name: "palak",
+            age: 22,
+            city: "chandigarh",
+
+        };
+        console.log(typeof info);
+        let text ="";
+        for(let key in info){
+            text += key + ":" + info[key] + "<br>";
+        }
+        document.getElementById("demo").innerHTML= text;
+        console.log(typeof text);
+    </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>async await </h2>
+    <p id ="demo"></p>
+    <script>
+        async function makeCoffee(){
+            document.getElementById("demo").innerHTML="starting to make the coffee";
+        
+        let coffeeReady = new Promise(function(resolve){
+            setTimeout(()=> resolve("coffee is ready"),3000);
+        });
+        console.log(coffeeReady)
+        let result = await coffeeReady;
+        document.getElementById("demo").innerHTML=result;
+    }
+    function readMagazine(){
+        console.log("you are reading a magazine while waiting");
+    }
+    function seeTv(){
+        console.log("you are watching the tv while waiting");
+    }
+    makeCoffee();
+    readMagazine();
+    
+    seeTv();
+    </script>
+
+</body>
+</html>

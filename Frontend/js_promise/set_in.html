@@ -1,0 +1,22 @@
+//set_in_js.html file
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>party guest list</h1>
+    <p id ="demo"></p>
+    <script>
+       const guests = new Set (["palak","kritika","himani","tanvi","palak","palak","muskan"]);
+       let list ="";
+       for(const guest of guests){
+        list += "guest:"+ guest + "<br>";
+
+       }
+       document.getElementById("demo").innerHTML=list;
+    </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>JSON.stringify() Example - Object</h2>
+  <p id="demo"></p>
+
+  <script>
+    //Imagine you have a person object
+    const person = {name: "John", age: 30, city: "New York"};
+console.log(typeof person);
+console.log(person);
+    // Convert it into JSON text
+    const myJSON = JSON.stringify(person);
+console.log(typeof myJSON);
+console.log(myJSON);
+    // Show result
+    document.getElementById("demo").innerHTML = myJSON;
+  </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Session Storage Example</title>
+</head>
+<body>
+  <h2>🕒 Session Storage Example</h2>
+  <input type="text" id="color" placeholder="Enter your favorite color">
+  <button onclick="saveColor()">Save Color</button>
+  <button onclick="showColor()">Show Saved Color</button>
+  <p id="result"></p>
+
+  <script>
+    function saveColor() {
+      const color = document.getElementById("color").value;
+      sessionStorage.setItem("favoriteColor", color);
+      alert("Color saved for this session!");
+    }
+
+    function showColor() {
+      const savedColor = sessionStorage.getItem("favoriteColor");
+      document.getElementById("result").innerHTML =
+        savedColor ? `Your favorite color is ${savedColor} ` : "No color saved yet!";
+    }
+  </script>
+</body>
+</html> 

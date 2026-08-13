@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unique Data Tracker and ID Generator</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f2f2f2;
+margin:0;
+padding:20px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+}
+
+h1{
+text-align:center;
+}
+
+input{
+padding:10px;
+margin:5px;
+width:220px;
+}
+
+button{
+padding:10px 15px;
+margin:5px;
+cursor:pointer;
+}
+
+#output{
+margin-top:20px;
+padding:15px;
+background:#eeeeee;
+border-radius:8px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Unique Data Tracker & ID Generator</h1>
+
+<h3>Add User</h3>
+
+<input type="email" id="email" placeholder="Enter Email">
+
+<input type="text" id="name" placeholder="Enter Name">
+
+<button onclick="addUser()">Add User</button>
+
+<hr>
+
+<h3>Update User Data</h3>
+
+<input type="email" id="updateEmail" placeholder="Email">
+
+<input type="number" id="score" placeholder="Score">
+
+<input type="text" id="level" placeholder="Level">
+
+<button onclick="updateUserData()">Update</button>
+
+<hr>
+
+<h3>Search User By ID</h3>
+
+<input type="text" id="searchId" placeholder="Example U001">
+
+<button onclick="searchUser()">Search</button>
+
+<hr>
+
+<h3>Remove User</h3>
+
+<input type="email" id="removeEmail" placeholder="Email">
+
+<button onclick="removeUser()">Remove</button>
+
+<hr>
+
+<button onclick="displayUsers()">Display Users</button>
+
+<button onclick="resetSystem()">Reset System</button>
+
+<div id="output"></div>
+
+</div>
+
+<script type="module" src="main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id ="demo"></p>
+    <h1>promise states</h1>
+    <script>
+        let promise = new Promise(function(resolve,reject){
+            let x=1;
+            if(x===1){
+                setTimeout(resolve("promise fulfiled"),3000);
+            }else{
+                reject("promise rejected");
+            }
+        });
+            console.log(promise);
+            promise.then(
+                 function(value){
+                    document.getElementById("demo").innerHTML=value;
+                 },
+                  function(error){
+                    document.getElementById("demo").innerHTML = error;
+                  }
+            );
+        
+  
+    </script>
+</body>
+</html>

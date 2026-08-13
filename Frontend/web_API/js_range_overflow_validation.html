@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>🔢 Range Underflow Example</h2>
+
+  <input id="id1" type="number" min="100">
+  <button onclick="checkValue()">Check</button>
+  <p id="demo"></p>
+
+  <script>
+    function checkValue() {
+      const input = document.getElementById("id1");
+      let text = " Value OK";
+      if (input.validity.rangeUnderflow) {
+        text = " Value too small (should be ≥ 100)";
+      }
+      document.getElementById("demo").innerHTML = text;
+    }
+  </script>
+</body>
+</html>

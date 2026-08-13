@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>generator object method</h2>
+    <button onclick="nextFruits()">Next</button>
+     <button onclick="stop()">Stop</button>
+      <button onclick="error()">Error</button>
+    <p id ="demo"></p>
+    <script>
+       function washFruits(){
+        return "washing fruits...";
+       }
+
+        function cutFruits(){
+        return "cutting fruits into pieces...";
+       }
+
+        function serveFruits(){
+        return "serving the fruit salad...";
+       }
+
+       function* fruits(){
+        yield washFruits();
+         yield cutFruits();
+          yield serveFruits();
+          return "all steps done ....enjoy"
+       }
+       const gen = fruits();
+
+       function nextFruits(){
+        const res = gen.next();
+        document.getElementById("demo").innerText= JSON.stringify(res);
+        console.log(res);
+       }
+       function stop(){
+        const res = gen.return("generator stopped");
+        document.getElementById("demo").innerText= JSON.stringify(res);
+        console.log(res);
+       }
+       function error(){
+        try{
+        const res = gen.throw("error occured");
+        document.getElementById("demo").innerText= JSON.stringify(res);
+        
+       } catch (e) {
+        document.getElementById("demo").innerText=e;
+       }
+       console.log(res);
+    }
+
+
+    </script>
+</body>
+</html>

@@ -61,7 +61,7 @@
         }
 
         .expensive {
-            background-color: #e2e0e0;
+            background-color: #b01766;
         }
 
         button {
@@ -133,9 +133,11 @@
 
             productList.innerHTML += `
                 <div class="card ${expensiveClass}">
-                    <h3>${product.name}</h3>
+                    <h3>${product.name}</h3>     
+                                                    //  backticks iske andar hum html likh skte hhai
                     <p>Price: ₹${product.price}</p>
-                    <button onclick="addToCart(${product.id})">
+                    <button onclick="addToCart(${product.id})">     
+                                    //   essa javascript varirable insert karba skte hai
                         Add To Cart
                     </button>
                 </div>

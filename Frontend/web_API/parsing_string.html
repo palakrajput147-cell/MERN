@@ -1,0 +1,23 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+  <h2> JSON.parse() Example</h2>
+  <p id="demo"></p>
+
+  <script>
+    // Step 1: This is the text we received from a server
+    const jsonText = '{"name":"John", "age":30, "city":"New York"}';
+console.log(typeof jsonText);
+console.log(jsonText);
+ // string
+    // Step 2: Convert (parse) JSON text into a JavaScript object
+    const obj = JSON.parse(jsonText);
+console.log(typeof obj); // object
+console.log(obj);
+    // Step 3: Now we can use it like a normal JS object
+    document.getElementById("demo").innerHTML =
+      `👤 Name: ${obj.name} <br> Age: ${obj.age} <br> City: ${obj.city}`;
+  </script>
+</body>
+</html>

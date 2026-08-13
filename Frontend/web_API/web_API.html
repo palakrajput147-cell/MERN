@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>find my location</h2>
+    <button onclick="getLocation()">get location</button>
+    <p id="demo"></p>
+
+    <script>
+        const myElement = document.getElementById("demo");
+        function getLocation() {
+            if(navigator.geolocation){
+                myElement.innerHTML ="getting your location";
+                navigator.geolocation.getCurrentPosition(showPosition);
+            }else{
+                myElement.innerHTML="geolocation not supported in this browser"
+            }
+        }
+
+        function showPosition(position) {
+      myElement.innerHTML =
+        " Latitude: " + position.coords.latitude +
+        "<br> Longitude: " + position.coords.longitude;
+    }
+    </script>
+</body>
+</html>

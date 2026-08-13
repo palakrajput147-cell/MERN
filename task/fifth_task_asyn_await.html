@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Record Processing System</title>
+</head>
+<body>
+    <h1>Student Record Processing System</h1>
+    <p id="status">Processing students...</p>
+    <div id="result"></div>
+    <script>
+        const students = {
+            student1: {
+                name: "Alice",
+                marks: {
+                    math: 85,
+                    science: 90,
+                    english: 78
+                }
+            },
+            student2: {
+                name: "Bob",
+                marks: {
+                    math: 75,
+                    science: 80,
+                    english: 88
+                }
+            },
+            student3: {
+                name: "Charlie",
+                marks: {
+                    math: 95,
+                    science: 89,
+                    english: 92
+                }
+            }
+        };
+
+        // Process one student asynchronously
+        async function processStudent(student) {
+            return new Promise((resolve) => {
+                // Random delay between 500ms and 1500ms
+                const delay = Math.floor(Math.random() * 1000) + 500;
+                setTimeout(() => {
+                    console.log("Processing student:", student.name + "...");
+                    const marks = student.marks;
+                    let total = 0;
+                    let count = 0;
+                    // for...of loop to calculate total marks..it converts the marks object into array
+                    for (const mark of Object.values(marks)) {
+                        total = total + mark;
+                        count++;
+                    }
+                    const average = total / count;
+                    // Pass or Fail
+                    let status;
+                    if (average >= 80) {
+                        status = "Pass";
+                    } else {
+                        status = "Fail";
+                    }
+                    resolve({
+                        name: student.name,
+                        average: average,
+                        status: status
+                    });
+
+                }, delay);
+
+            });
+
+        }
+        // Process all students and print the final result
+        async function processAllStudents() {
+            const results = [];
+            // for...in loop to iterate through students object..it return student key one by one
+            for (const studentKey in students) {
+                const student = students[studentKey];
+                // await ensures sequential processing of a student
+                const result = await processStudent(student);
+                results.push(result);
+            }
+            console.log("---------- Final Results ----------");
+            // for...of loop to iterate through results..for array values..it prints the stored results
+            for (const result of results) {
+                console.log(
+                    result.name +
+                    " has an average of " +
+                    result.average.toFixed(2) +
+                    " - " +
+                    result.status
+                );
+
+            }
+            // Display results on webpage
+            let output = "";
+
+            for (const result of results) {
+                output += `
+                    <p>
+                        <strong>${result.name}</strong>
+                        has an average of
+                        <strong>${result.average.toFixed(2)}</strong>
+                        - <strong>${result.status}</strong>
+                    </p>
+                `;
+
+            }
+            document.getElementById("status").innerHTML =
+                "All students processed successfully.";
+
+            document.getElementById("result").innerHTML = output;
+
+        }
+        // Call the function
+        processAllStudents();
+
+    </script>
+
+</body>
+</html>

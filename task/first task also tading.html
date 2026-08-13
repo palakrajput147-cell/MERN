@@ -82,39 +82,41 @@ function print(text){
         return "HOLD";
     }
   }
-// Trading logic
+// Trading logic  
     function trade(action){
-    if(action == "BUY"){
+    if(action == "BUY"){                     
         if(balance >= stockPrice){
             balance -= stockPrice;
             holdings++;
         }
     }
     else if(action == "SELL"){
-        if(holdings > 0){
+        if(holdings > 0){                            
             balance += stockPrice;
             holdings--;
         }
     }
  }
-// Update top summary
+// Update top summary   ...to calculate the final result
     function updateSummary(){
-    let totalValue = balance + (holdings * stockPrice);
+    let totalValue = balance + (holdings * stockPrice);     //it calculate the portfolio  ..total value= cash +stock value
     document.getElementById("summary").innerHTML = "Balance : $" + balance.toFixed(2) + " | Holdings : " + holdings + " | Stock Price : $" + stockPrice + " | Portfolio : $" + totalValue.toFixed(2);
- }
+                                                                     //it shows the decimal no. upto 2
+}
+
 // Main function
-    function run(){
+    function run(){                           //to start the tradingg process in one place...reset code,loop,price generate ,trade
     // reset values
     balance = 1000;
     stockPrice = 100;
     holdings = 0;
     document.getElementById("result").innerHTML="";
-    let totalRounds = parseInt(
+    let totalRounds = parseInt(                          //parseInt -it converts the string into the integer(number)
         document.getElementById("rounds").value
     );
     for(let i = 1; i <= totalRounds; i++){
-        let currentPrice = updatePrice();
-        let action = decideAction(currentPrice);
+        let currentPrice = updatePrice();           
+        let action = decideAction(currentPrice);        //it sends the price decision in function 
         trade(action);
         print(
             "Round " + i +
